@@ -6,6 +6,8 @@
 用法: python3 tool/generate_ios_icon.py
 输出: assets/icon/app_icon_1024.png
 """
+import pathlib
+
 from PIL import Image, ImageDraw, ImageFilter
 
 S = 2048  # 超采样绘制，最后缩到 1024 抗锯齿
@@ -123,7 +125,9 @@ def main():
     d.ellipse([lx - lr, ly - lr, lx + lr, ly + lr], fill=(48, 209, 88, 255))
 
     out = img.convert("RGB").resize((1024, 1024), Image.LANCZOS)
-    out.save("assets/icon/app_icon_1024.png")
+    out_path = pathlib.Path("assets/icon/app_icon_1024.png")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out.save(out_path)
     print("written assets/icon/app_icon_1024.png", out.size, out.mode)
 
 
